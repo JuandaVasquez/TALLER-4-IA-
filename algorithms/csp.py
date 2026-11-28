@@ -66,11 +66,12 @@ def backtracking_search(csp, domains=None, select_variable=None,
         variable = choose(csp, assignment, domains)
         for value in ordered(csp, variable, assignment, domains):
             if consistent(variable, value, assignment):
-                result = search({**assignment, variable: value})
+                child = dict(assignment)
+                child[variable] = value
+                result = search(child)
                 if result is not None:
                     return result
         return None
-    # FIN DEL BLOQUE DEL ESTUDIANTE
 
     return search({})
 

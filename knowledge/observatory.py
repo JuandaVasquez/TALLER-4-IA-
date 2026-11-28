@@ -32,6 +32,7 @@ def build_rules():
       objetos Atom como premisas y un Atom como conclusión. La tupla representa
       la conjunción; las variables de la regla se interpretan universalmente.
     """
+<<<<<<< HEAD
     r1 = Rule(
         'R1',
         'Tecnico competente por asignacion y habilitacion',
@@ -84,5 +85,41 @@ def build_rules():
         ),
         atom('Bloqueada', '?t', '?f'),
     )
+=======
+    # TODO: Add your code here
+    r1 = Rule(
+        'R1', 'Competencia del tecnico asignado',
+        (atom('Asignado', '?t', '?p'),
+         atom('Requiere', '?t', '?e'),
+         atom('Habilitado', '?p', '?e')),
+        atom('Competente', '?p', '?t'))
+    r2 = Rule(
+        'R2', 'Condiciones de la zona verificadas para la franja',
+        (atom('EnZona', '?t', '?z'),
+         atom('AislamientoConfirmado', '?z', '?f'),
+         atom('SinAlertaConfirmada', '?z', '?f')),
+        atom('Preparada', '?t', '?f'))
+    r3 = Rule(
+        'R3', 'Autorizacion de la tarea programada',
+        (atom('Programada', '?t', '?f'),
+         atom('Asignado', '?t', '?p'),
+         atom('Disponible', '?p', '?f'),
+         atom('Competente', '?p', '?t'),
+         atom('Preparada', '?t', '?f')),
+        atom('Autorizada', '?t', '?f'))
+    r4 = Rule(
+        'R4', 'Bloqueo por alerta en la zona',
+        (atom('Programada', '?t', '?f'),
+         atom('EnZona', '?t', '?z'),
+         atom('Alerta', '?z', '?f')),
+        atom('Bloqueada', '?t', '?f'))
+    r5 = Rule(
+        'R5', 'Bloqueo por aislamiento fallido en la zona',
+        (atom('Programada', '?t', '?f'),
+         atom('EnZona', '?t', '?z'),
+         atom('AislamientoFallido', '?z', '?f')),
+        atom('Bloqueada', '?t', '?f'))
+>>>>>>> 2592654f2984c4995fe074d2b088a5edf24dac3b
     return (r1, r2, r3, r4, r5)
     # FIN DEL BLOQUE DEL ESTUDIANTE
+
