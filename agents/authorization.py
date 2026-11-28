@@ -14,7 +14,6 @@ def select_action(facts, task, slot):
     Tips:
     - atom('Bloqueada', task, slot) construye el hecho que puede buscar en facts.
     """
-    # TODO: Add your code here
     if atom('Bloqueada', task, slot) in facts:
         return 'suspender'
     if atom('Autorizada', task, slot) in facts:
